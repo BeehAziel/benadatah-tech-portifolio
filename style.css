@@ -129,6 +129,7 @@ header {
 
 .hero-content {
     flex: 1;
+    min-width: 0;
 }
 
 .intro-label {
@@ -216,23 +217,84 @@ header {
     color: var(--secondary);
 }
 
+
+/* 4. SOCIAL MEDIA LINKS */
+
 .social-links {
     display: flex;
-    gap: 25px;
-    margin-top: 40px;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+    max-width: 700px;
 }
 
 .social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: rgba(17, 26, 43, 0.65);
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.social-links a i {
+    font-size: 16px;
 }
 
 .social-links a:hover {
-    color: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    background: var(--surface-light);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(59, 130, 246, 0.15);
+}
+
+/* Individual platform hover colours */
+
+.social-links a[aria-label="Facebook"]:hover {
+    color: #1877F2;
+    border-color: #1877F2;
+}
+
+.social-links a[aria-label="LinkedIn"]:hover {
+    color: #0A66C2;
+    border-color: #0A66C2;
+}
+
+.social-links a[aria-label="Instagram"]:hover {
+    color: #E4405F;
+    border-color: #E4405F;
+}
+
+.social-links a[aria-label="Snapchat"]:hover {
+    color: #FFFC00;
+    border-color: #FFFC00;
+}
+
+.social-links a[aria-label="GitHub"]:hover {
+    color: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+.social-links a[aria-label="Email"]:hover {
+    color: #F59E0B;
+    border-color: #F59E0B;
+}
+
+.social-links a[aria-label="Fata"]:hover {
+    color: #C084FC;
+    border-color: #C084FC;
 }
 
 
-/* 4. HERO VISUAL */
+/* 5. HERO VISUAL */
 
 .hero-visual {
     flex: 0 0 350px;
@@ -300,13 +362,14 @@ header {
 }
 
 
-/* 5. GENERAL SECTIONS */
+/* 6. GENERAL SECTIONS */
 
 .section {
     max-width: 1100px;
     margin: auto;
     padding: 100px 30px;
     border-top: 1px solid var(--border);
+    scroll-margin-top: 90px;
 }
 
 .section-label {
@@ -329,7 +392,7 @@ header {
 }
 
 
-/* 6. SKILLS */
+/* 7. SKILLS */
 
 .skills-grid,
 .projects-grid {
@@ -374,8 +437,22 @@ header {
     font-size: 14px;
 }
 
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
 
-/* 7. EXPERIENCE & EDUCATION */
+.skill-tag {
+    background: rgba(59, 130, 246, 0.12);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 11px;
+    color: #93C5FD;
+}
+
+
+/* 8. EXPERIENCE & EDUCATION */
 
 #experience-container,
 #education-container {
@@ -403,12 +480,19 @@ header {
 }
 
 
-/* 8. PROJECTS */
+/* 9. PROJECTS */
 
 .project-card {
     display: flex;
     flex-direction: column;
     gap: 12px;
+}
+
+.project-category {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
 .project-tags {
@@ -432,8 +516,12 @@ header {
     margin-top: 10px;
 }
 
+.project-link:hover {
+    color: var(--secondary);
+}
 
-/* 9. CONTACT */
+
+/* 10. CONTACT SECTION */
 
 .contact-section {
     text-align: center;
@@ -454,8 +542,28 @@ header {
     font-size: 14px;
 }
 
+/* Contact social media area */
 
-/* 10. FOOTER */
+.contact-socials {
+    margin-top: 45px;
+    padding-top: 30px;
+    border-top: 1px solid var(--border);
+}
+
+.contact-socials h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.contact-socials .social-links {
+    justify-content: center;
+    max-width: 100%;
+    margin-top: 0;
+}
+
+
+/* 11. FOOTER */
 
 footer {
     padding: 25px;
@@ -466,7 +574,7 @@ footer {
 }
 
 
-/* 11. ANIMATIONS */
+/* 12. ANIMATIONS */
 
 @keyframes glow {
     from {
@@ -483,7 +591,7 @@ footer {
 }
 
 
-/* 12. MOBILE RESPONSIVENESS */
+/* 13. TABLET RESPONSIVENESS */
 
 @media (max-width: 900px) {
 
@@ -510,9 +618,16 @@ footer {
         margin-right: auto;
     }
 
+    .hero h2 {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
     .hero-buttons,
-    .social-links {
+    .hero .social-links {
         justify-content: center;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     .hero-visual {
@@ -520,6 +635,9 @@ footer {
         width: 100%;
     }
 }
+
+
+/* 14. MOBILE RESPONSIVENESS */
 
 @media (max-width: 600px) {
 
@@ -575,7 +693,52 @@ footer {
         grid-template-columns: 1fr;
     }
 
-    .social-links {
-        flex-wrap: wrap;
+    .hero .social-links {
+        justify-content: center;
+        gap: 10px;
     }
+
+    .social-links a {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
+    .social-links a i {
+        font-size: 14px;
+    }
+
+    .contact-socials {
+        margin-top: 35px;
+    }
+
+    .contact-socials .social-links {
+        justify-content: center;
+    }
+}
+
+
+/* 15. SMALL MOBILE SCREENS */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .social-links {
+        gap: 8px;
+    }
+
+    .social-links a {
+        padding: 7px 9px;
+    }
+
 }
