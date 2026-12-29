@@ -1,4 +1,5 @@
 # Benadatah Maina | Tech Portfolio
+https://beehaziel.github.io/benadatah-tech-portifolio/
 
 A personal technology portfolio showcasing my journey, projects, technical skills, education and experience as an aspiring cybersecurity and networking professional.
 
